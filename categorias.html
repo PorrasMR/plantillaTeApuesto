@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Categorías | Centro de Ayuda Te Apuesto</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: #ffffff;
+    }
+
+    /* BARRA SUPERIOR */
+    .ta-topbar {
+      background-color: #ff6700;
+      color: #fff;
+      padding: 10px 0;
+    }
+
+    .ta-topbar-logo img {
+      height: 40px;
+      width: auto;
+    }
+
+    .ta-topbar-title {
+      font-weight: 600;
+      text-align: center;
+    }
+
+    /* CONTENEDOR PRINCIPAL */
+    .ta-main-wrapper {
+      padding: 32px 0 40px;
+    }
+
+    /* BREADCRUMB */
+    .ta-breadcrumb {
+      font-size: 14px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: #6c757d;
+    }
+
+    .ta-breadcrumb a {
+      color: #0077c8;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .ta-breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    /* TABS CATEGORIAS */
+    .ta-category-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0 24px;
+    }
+
+    .ta-category-pill {
+      border-radius: 999px;
+      border: 1px solid #e0e0e0;
+      padding: 6px 18px;
+      font-size: 14px;
+      background: #fff;
+      cursor: pointer;
+      transition: background-color .2s, color .2s, box-shadow .2s;
+    }
+
+    .ta-category-pill--active {
+      background: #5f2eea;
+      color: #fff;
+      border-color: #5f2eea;
+      box-shadow: 0 4px 10px rgba(95, 46, 234, 0.35);
+    }
+
+    .ta-category-pill:hover:not(.ta-category-pill--active) {
+      background: #f5f5f5;
+    }
+
+    /* GRID DE ARTICULOS */
+    .ta-article-grid {
+      margin-top: 16px;
+      transition: opacity .2s ease, transform .2s ease;
+    }
+
+    .ta-article-grid.is-changing {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    .ta-article-grid .col {
+      display: flex;
+    }
+
+    .ta-article-card {
+      border-radius: 14px;
+      border: 1px solid #e5e5e5;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+      transition: transform .18s ease, box-shadow .18s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .ta-article-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .ta-article-thumb {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ta-article-body {
+      padding: 10px 14px 14px;
+      font-size: 14px;
+      flex: 1;
+    }
+
+    .ta-article-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #111;
+    }
+
+    .ta-article-meta {
+      font-size: 12px;
+      color: #777;
+      margin: 0;
+    }
+
+    /* PAGINACION */
+    .ta-pagination-wrapper {
+      margin-top: 24px;
+    }
+
+    .ta-pagination-wrapper .page-link {
+      border-radius: 999px !important;
+      min-width: 32px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    @media (min-width: 992px) {
+      .ta-article-thumb {
+        height: 160px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- BARRA SUPERIOR -->
+  <div class="ta-topbar">
+    <div class="container d-flex align-items-center justify-content-between">
+      <div class="ta-topbar-logo d-flex align-items-center gap-2">
+        <img src="./assets/icons/TE APUESTO_Logotipo_RGB_ConContorno - copia.png" alt="Te Apuesto" />
+      </div>
+      <div class="ta-topbar-title d-none d-md-block">
+        Centro de Ayuda &ndash; Te Apuesto
+      </div>
+      <div class="flex-shrink-0"></div>
+    </div>
+  </div>
+
+  <main class="ta-main-wrapper">
+    <div class="container">
+      <!-- BREADCRUMB -->
+      <div class="ta-breadcrumb mb-3">
+        <i class="bi bi-chevron-left"></i>
+        <a href="index.html">Centro de Ayuda</a>
+        &gt;
+        <span>Categorías</span>
+      </div>
+
+      <!-- TABS CATEGORIAS -->
+      <div class="ta-category-tabs">
+        <button class="ta-category-pill" type="button">TE APUESTO</button>
+        <button class="ta-category-pill" type="button">CASINO</button>
+        <button class="ta-category-pill" type="button">VIRTUALES</button>
+        <button class="ta-category-pill" type="button">GANADOL</button>
+      </div>
+
+      <!-- GRID DE ARTICULOS (se llena por JS) -->
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3 ta-article-grid"></div>
+
+      <!-- PAGINACION -->
+      <div class="ta-pagination-wrapper d-flex justify-content-center">
+        <nav aria-label="Paginación de artículos">
+          <ul id="ta-pagination" class="pagination pagination-sm mb-0">
+            <!-- Items de paginación generados por JS -->
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Datos de ejemplo por categoría y página
+    const TA_ARTICLES = {
+      'promociones-anteriores': [
+        {
+          title: 'Descarga la app y gana una Freebet',
+          description: 'Promoción especial por descargar la app de Te Apuesto.',
+          img: './assets/icons/sping2win.png',
+          href: '#'
+        },
+        {
+          title: 'Sorteo 20 Freebets Champions',
+          description: 'Participa por freebets en partidos de Champions.',
+          img: './assets/icons/caballo.png',
+          href: '#'
+        },
+        {
+          title: 'Sorteo 10 Freebets Clásico de Manchester',
+          description: 'Promoción finalizada para el clásico de Manchester.',
+          img: './assets/icons/sping2win.png',
+          href: '#'
+        },
+        {
+          title: 'Torneo Verano Virtual',
+          description: 'Competencia de juegos virtuales con premios especiales.',
+          img: './assets/icons/caballo.png',
+          href: '#'
+        },
+        {
+          title: 'Sorteo 10 Freebets Supercopa Española',
+          description: 'Gana freebets apostando a la Supercopa.',
+          img: './assets/icons/sping2win.png',
+          href: '#'
+        },
+        {
+          title: 'Fiesta de recargas navideñas',
+          description: 'Bonos y freebets por recargar en fechas especiales.',
+          img: './assets/icons/caballo.png',
+          href: '#'
+        },
+        {
+          title: 'Torneo luces y fiestas con virtuales',
+          description: 'Torneo de virtuales con pozo garantizado.',
+          img: './assets/icons/sping2win.png',
+          href: '#'
+        },
+        {
+          title: 'Recarga y participa por premios especiales',
+          description: 'Promociones con sorteos y premios para usuarios.',
+          img: './assets/icons/caballo.png',
+          href: '#'
+        }
+      ],
+      'te-apuesto': [
+        {
+          title: 'Derechos ARCO en Te Apuesto: qué es, cómo usarlo y dónde encontrarlo',
+          description: 'Explicación de los derechos ARCO y cómo ejercerlos en Te Apuesto.',
+          img: './assets/icons/caballo.png',
+          href: '#'
+        },
+        {
+          title: '¿Qué es Cashout en apuestas? Cash Out en Te Apuesto',
+          description: 'Guía sobre cómo funciona Cashout y cuándo usarlo.',
+          img: './assets/icons/sping2win.png',
+          href: '#'
+        },
+        {
+          title: 'Guía de cómo eliminar mi cuenta en Te Apuesto',
+          description: 'Pasos para solicitar la eliminación definitiva de tu cuenta.',
+          img: './assets/icons/caballo.png',
+          href: '#'
+        },
+        {
+          title: 'Guía para apuestas: Ambos equipos marcan',
+          description: 'Cómo funciona el mercado Ambos equipos anotan y ejemplos.',
+          img: './assets/icons/sping2win.png',
+          href: '#'
+        },
+        {
+          title: '¿Cómo utilizar tus Freebets en Te Apuesto?',
+          description: 'Condiciones y pasos para usar correctamente tus Freebets.',
+          img: './assets/icons/caballo.png',
+          href: '#'
+        },
+        {
+          title: 'Conoce todo sobre el bono Te Apuesto',
+          description: 'Información general del bono Te Apuesto y requisitos básicos.',
+          img: './assets/icons/sping2win.png',
+          href: '#'
+        },
+        {
+          title: '¿Cómo retirar mis ganancias en Te Apuesto? Cobra tus premios',
+          description: 'Opciones disponibles para retirar tus ganancias y plazos.',
+          img: './assets/icons/caballo.png',
+          href: '#'
+        },
+        {
+          title: '¿Qué significa apostar a 2+ goles en Te Apuesto?',
+          description: 'Qué quiere decir 2+ goles y cómo se liquida tu apuesta.',
+          img: './assets/icons/sping2win.png',
+          href: '#'
+        },
+        {
+          title: '¿Cómo verificarse en Te Apuesto? – Todo lo que debes saber',
+          description: 'Tutorial completo sobre el proceso de verificación en la plataforma.',
+          img: './assets/icons/caballo.png',
+          href: '#'
+        },
+        {
+          title: '¿Qué es el programa digital Te Apuesto? Todos los partidos, cuotas y resultados en vivo',
+          description: 'Descripción del programa digital y sus principales funciones.',
+          img: './assets/icons/sping2win.png',
+          href: '#'
+        },
+        {
+          title: '¿Qué significa la doble oportunidad (1X/12) en apuestas deportivas?',
+          description: 'Cómo leer y jugar el mercado de doble oportunidad.',
+          img: './assets/icons/caballo.png',
+          href: '#'
+        },
+        {
+          title: '¿Cómo apostar a jugador anota en cualquier momento en Te Apuesto?',
+          description: 'Pasos para apostar a que un jugador marque gol en cualquier momento.',
+          img: './assets/icons/sping2win.png',
+          href: '#'
+        },
+        {
+          title: 'Guía de cómo compartir mi ticket de apuesta en Te Apuesto',
+          description: 'Formas de compartir tu ticket desde la web o app.',
+          img: './assets/icons/caballo.png',
+          href: '#'
+        },
+        {
+          title: '¿Cómo apostar en menos de 2.5 goles en Te Apuesto?',
+          description: 'Qué significa menos de 2.5 goles y ejemplos prácticos.',
+          img: './assets/icons/sping2win.png',
+          href: '#'
+        },
+        {
+          title: '¿Cómo jugar en Te Apuesto?',
+          description: 'Introducción general para empezar a apostar en la plataforma.',
+          img: './assets/icons/caballo.png',
+          href: '#'
+        },
+        {
+          title: '¿Qué es el rollover en apuestas y casino online?',
+          description: 'Conceptos básicos del rollover aplicado a bonos y promociones.',
+          img: './assets/icons/sping2win.png',
+          href: '#'
+        },
+        {
+          title: '¿Cómo cambiar tu contraseña en Te Apuesto?',
+          description: 'Pasos para actualizar o recuperar tu contraseña de acceso.',
+          img: './assets/icons/caballo.png',
+          href: '#'
+        },
+        {
+          title: '¿Cómo ganar con la apuesta sin empate en Te Apuesto?',
+          description: 'Explicación del mercado sin empate y ejemplos de uso.',
+          img: './assets/icons/sping2win.png',
+          href: '#'
+        },
+        {
+          title: '¿Qué es el índice de rendimiento deportivo en apuestas?',
+          description: 'Definición del índice de rendimiento y cómo interpretarlo.',
+          img: './assets/icons/caballo.png',
+          href: '#'
+        },
+        {
+          title: '¿Qué es la apuesta deportiva simple y cómo maximizar tus ganancias?',
+          description: 'Guía básica de la apuesta simple y consejos de uso.',
+          img: './assets/icons/sping2win.png',
+          href: '#'
+        },
+        {
+          title: 'Descubre la nueva funcionalidad de Bet Builder en Te Apuesto',
+          description: 'Cómo utilizar Bet Builder para combinar mercados en un mismo partido.',
+          img: './assets/icons/caballo.png',
+          href: '#'
+        },
+        {
+          title: '¿Cómo cargar saldo en Te Apuesto?',
+          description: 'Formas de cargar saldo a tu cuenta Te Apuesto.',
+          img: './assets/icons/sping2win.png',
+          href: '#'
+        },
+        {
+          title: 'Cómo verificar tu cuenta en Te Apuesto',
+          description: 'Documentos y pasos para completar la verificación de identidad.',
+          img: './assets/icons/caballo.png',
+          href: 'faq-verificacion.html'
+        },
+        {
+          title: '¿Qué es el programa de puntos de Te Apuesto?',
+          description: 'Conoce cómo funciona el programa de puntos y sus beneficios.',
+          img: './assets/icons/sping2win.png',
+          href: '#'
+        }
+      ],
+      'casino': [
+        {
+          title: 'Introducción a Casino en Vivo',
+          description: 'Conoce las principales mesas y juegos disponibles.',
+          img: './assets/icons/sping2win.png',
+          href: '#'
+        },
+        {
+          title: '¿Qué es el rollover de bono?',
+          description: 'Aprende cómo funciona el requisito de apuesta.',
+          img: './assets/icons/caballo.png',
+          href: '#'
+        },
+        {
+          title: 'Giros gratis: cómo usarlos',
+          description: 'Pasos para activar y utilizar tus free spins.',
+          img: './assets/icons/sping2win.png',
+          href: '#'
+        },
+        {
+          title: 'Consejos para jugar tragamonedas',
+          description: 'Recomendaciones básicas antes de empezar a jugar.',
+          img: './assets/icons/caballo.png',
+          href: '#'
+        },
+        {
+          title: 'Cómo entrar a ruleta en vivo',
+          description: 'Revisa los pasos para unirte a una mesa.',
+          img: './assets/icons/sping2win.png',
+          href: '#'
+        },
+        {
+          title: 'Límites de apuesta en casino',
+          description: 'Consulta los mínimos y máximos por juego.',
+          img: './assets/icons/caballo.png',
+          href: '#'
+        },
+        {
+          title: 'Bonos de casino: condiciones generales',
+          description: 'Resumen de las reglas principales de los bonos.',
+          img: './assets/icons/sping2win.png',
+          href: '#'
+        },
+        {
+          title: 'Juego responsable en casino',
+          description: 'Recomendaciones para mantener el control.',
+          img: './assets/icons/caballo.png',
+          href: '#'
+        }
+      ],
+      'virtuales': [
+        {
+          title: '¿Cómo jugar Deportes Virtuales en Te Apuesto?',
+          description: 'Guía completa para entender los deportes virtuales.',
+          img: './assets/icons/caballo.png',
+          href: '#'
+        },
+        {
+          title: 'Spin2Win Virtuales: primeros pasos',
+          description: 'Aprende las reglas básicas del juego.',
+          img: './assets/icons/sping2win.png',
+          href: '#'
+        },
+        {
+          title: 'Tipos de carreras virtuales',
+          description: 'Conoce las modalidades de carreras disponibles.',
+          img: './assets/icons/caballo.png',
+          href: '#'
+        },
+        {
+          title: 'Frecuencia y horarios de los eventos',
+          description: 'Cada cuánto se abre un nuevo evento virtual.',
+          img: './assets/icons/sping2win.png',
+          href: '#'
+        },
+        {
+          title: 'Apuestas combinadas en virtuales',
+          description: 'Cómo crear tickets con varios eventos.',
+          img: './assets/icons/caballo.png',
+          href: '#'
+        },
+        {
+          title: 'Probabilidades en juegos virtuales',
+          description: 'Conceptos básicos sobre cuotas y resultados.',
+          img: './assets/icons/sping2win.png',
+          href: '#'
+        },
+        {
+          title: 'Historial de resultados virtuales',
+          description: 'Dónde revisar los últimos eventos jugados.',
+          img: './assets/icons/caballo.png',
+          href: '#'
+        },
+        {
+          title: 'Recomendaciones para jugar virtuales',
+          description: 'Tips generales antes de empezar a apostar.',
+          img: './assets/icons/sping2win.png',
+          href: '#'
+        }
+      ]
+    };
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const pills = document.querySelectorAll('.ta-category-pill');
+      const grid = document.querySelector('.ta-article-grid');
+      const pagination = document.getElementById('ta-pagination');
+
+      const categories = ['te-apuesto', 'casino', 'virtuales', 'promociones-anteriores'];
+      const pageSize = 8; // cantidad visible, simulamos paginación de estilo figma
+
+      let currentCategory = 'te-apuesto';
+      let currentPage = 1;
+
+      const params = new URLSearchParams(window.location.search);
+      const fromUrl = params.get('categoria');
+      if (fromUrl && categories.includes(fromUrl)) {
+        currentCategory = fromUrl;
+      }
+
+      function applyActiveCategory(key) {
+        pills.forEach(function (pill, index) {
+          const isActive = categories[index] === key;
+          pill.classList.toggle('ta-category-pill--active', isActive);
+        });
+      }
+
+      function renderArticles() {
+        const items = TA_ARTICLES[currentCategory] || [];
+        // Simulación: siempre mostramos la misma página de contenido,
+        // pero la barra de paginación actúa como en el figma.
+        const totalPages = Math.min(4, Math.max(1, Math.ceil(items.length / pageSize)));
+        const startIndex = (currentPage - 1) * pageSize;
+        const pageItems = items.slice(startIndex, startIndex + pageSize);
+
+        grid.innerHTML = '';
+
+        pageItems.forEach(function (article) {
+          const col = document.createElement('div');
+          col.className = 'col';
+          col.innerHTML = `
+            <a href="${article.href}" class="text-decoration-none text-reset">
+              <div class="ta-article-card">
+                <img src="${article.img}" alt="${article.title}" class="ta-article-thumb" />
+                <div class="ta-article-body">
+                  <div class="ta-article-title">${article.title}</div>
+                  <p class="ta-article-meta mb-0">${article.description}</p>
+                </div>
+              </div>
+            </a>
+          `;
+          grid.appendChild(col);
+        });
+
+        renderPagination(totalPages);
+      }
+
+      function renderPagination(totalPages) {
+        pagination.innerHTML = '';
+        
+        function addPageButton(pageNumber, label) {
+          const li = document.createElement('li');
+          li.className = 'page-item' + (pageNumber === currentPage ? ' active' : '');
+          li.innerHTML = `<a class="page-link" href="#">${label}</a>`;
+          li.addEventListener('click', function (e) {
+            e.preventDefault();
+            if (pageNumber !== currentPage) changePage(pageNumber);
+          });
+          pagination.appendChild(li);
+        }
+
+        function addDots() {
+          const li = document.createElement('li');
+          li.className = 'page-item disabled';
+          li.innerHTML = `<span class="page-link">...</span>`;
+          pagination.appendChild(li);
+        }
+
+        // Flecha anterior
+        const prevItem = document.createElement('li');
+        prevItem.className = 'page-item' + (currentPage === 1 ? ' disabled' : '');
+        prevItem.innerHTML = `<a class="page-link" href="#" aria-label="Anterior">&lt;</a>`;
+        prevItem.addEventListener('click', function (e) {
+          e.preventDefault();
+          if (currentPage > 1) changePage(currentPage - 1);
+        });
+        pagination.appendChild(prevItem);
+
+        if (totalPages <= 7) {
+          for (let i = 1; i <= totalPages; i++) {
+            addPageButton(i, i);
+          }
+        } else {
+          if (currentPage <= 3) {
+            // 1 2 3 ... 7 8
+            addPageButton(1, 1);
+            addPageButton(2, 2);
+            addPageButton(3, 3);
+            addDots();
+            addPageButton(totalPages - 1, totalPages - 1);
+            addPageButton(totalPages, totalPages);
+          } else if (currentPage >= totalPages - 2) {
+            // 1 2 ... 6 7 8
+            addPageButton(1, 1);
+            addPageButton(2, 2);
+            addDots();
+            addPageButton(totalPages - 2, totalPages - 2);
+            addPageButton(totalPages - 1, totalPages - 1);
+            addPageButton(totalPages, totalPages);
+          } else {
+            // 1 ... (p-1) p (p+1) ... 8
+            addPageButton(1, 1);
+            addDots();
+            addPageButton(currentPage - 1, currentPage - 1);
+            addPageButton(currentPage, currentPage);
+            addPageButton(currentPage + 1, currentPage + 1);
+            addDots();
+            addPageButton(totalPages, totalPages);
+          }
+        }
+
+        // Flecha siguiente
+        const nextItem = document.createElement('li');
+        nextItem.className = 'page-item' + (currentPage === totalPages ? ' disabled' : '');
+        nextItem.innerHTML = `<a class="page-link" href="#" aria-label="Siguiente">&gt;</a>`;
+        nextItem.addEventListener('click', function (e) {
+          e.preventDefault();
+          if (currentPage < totalPages) changePage(currentPage + 1);
+        });
+        pagination.appendChild(nextItem);
+      }
+
+      function animateChange(callback) {
+        grid.classList.add('is-changing');
+        setTimeout(function () {
+          callback();
+          grid.classList.remove('is-changing');
+        }, 180);
+      }
+
+      function changePage(page) {
+        currentPage = page;
+        animateChange(renderArticles);
+      }
+
+      function changeCategory(key) {
+        if (!TA_ARTICLES[key]) return;
+        currentCategory = key;
+        currentPage = 1;
+
+        const url = new URL(window.location.href);
+        url.searchParams.set('categoria', key);
+        window.history.replaceState({}, '', url);
+
+        applyActiveCategory(key);
+        animateChange(renderArticles);
+      }
+
+      // Inicializar estado
+      applyActiveCategory(currentCategory);
+      renderArticles();
+
+      // Click en los tabs
+      pills.forEach(function (pill, index) {
+        pill.addEventListener('click', function () {
+          const key = categories[index];
+          if (key !== currentCategory) {
+            changeCategory(key);
+          }
+        });
+      });
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Centro de Ayuda | Te Apuesto</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    /* ===== HEADER ===== */
+    .hero {
+      background-color: #ff6700;
+      color: #fff;
+      padding: 2rem 1rem 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* SVG decorativo */
+    .hero::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 180px;
+      background-image: url("./fondoDesktop.svg");
+      background-repeat: no-repeat;
+      background-position: center bottom;
+      background-size: cover;
+      pointer-events: none;
+    }
+
+    .hero .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ===== FILA SUPERIOR ===== */
+    .hero-top {
+      position: relative;
+    }
+
+    /* Logo izquierda */
+    .hero-icon {
+      flex: 1;
+    }
+
+    .hero-icon img {
+      height: 49px;
+      width: 195px;
+    }
+
+    /* Título centrado real */
+    .hero-title {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      margin: 0;
+      text-align: center;
+    }
+
+    /* Espacio derecho invisible */
+    .hero-spacer {
+      flex: 1;
+    }
+
+    /* Buscador */
+    .search-box {
+      max-width: 600px;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      font-weight: 500;
+    }
+
+
+
+    /* ===== FAQ HELP SECTION ===== */
+
+    .faq-help {
+      background-color: #fff;
+    }
+
+    .faq-help-title {
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .faq-help-card {
+      border: 1px solid #eee;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+      background: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all .25s ease;
+      cursor: pointer;
+      text-decoration: none;
+      color: #333;
+    }
+
+    .faq-help-card:hover {
+      background: #fff4e8;
+      border-color: #ff7a00;
+      transform: translateY(-2px);
+    }
+
+    .faq-help-card--highlight {
+      border: 2px solid #ff7a00;
+    }
+
+    .faq-help-icon {
+      font-size: 18px;
+      color: #999;
+      transition: .2s;
+    }
+
+    .faq-help-card:hover .faq-help-icon {
+      color: #ff7a00;
+      transform: translateX(4px);
+    }
+
+    /* ===== SECCION CATEGORIAS ===== */
+
+    /* Fondo principal BLANCO */
+    .ta-categorias-wrapper {
+      background: #ffffff;
+      padding: 60px 0;
+    }
+
+    /* Panel gris interno */
+    .ta-categorias-panel {
+      background: #f1f2f4;
+      border-radius: 10px;
+      padding: 45px 30px;
+    }
+
+    /* Titulo */
+    .ta-categorias-title {
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    /* Card */
+    .ta-categoria-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 22px;
+      text-align: center;
+      cursor: pointer;
+      transition: all .25s ease;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+      height: 100%;
+    }
+
+    /* Hover suave (igual a la imagen, NO naranja completo) */
+    .ta-categoria-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Iconos */
+/* Icono contenedor */
+.ta-categoria-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;              /* altura fija del área del icono */
+  margin-bottom: 12px;
+}
+
+/* Imagen del icono */
+.ta-categoria-icon img {
+  max-height: 40px;          /* tamaño real del icono */
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.ta-categoria-icon {
+  height: 52px;
+}
+
+.ta-categoria-icon img {
+  max-height: 44px;
+}
+
+
+    /* Titulo card */
+    .ta-categoria-text {
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    /* Sub texto */
+    .ta-categoria-subtext {
+      font-size: 13px;
+      color: #777;
+    }
+
+    /* Flecha */
+    .ta-categoria-arrow {
+      font-size: 14px;
+      margin-left: 5px;
+    }
+
+
+    /* ===== CONTACTO ===== */
+
+    .ta-contact-section {
+      background: #ffffff;
+      padding: 60px 0;
+    }
+
+    .ta-contact-title {
+      text-align: center;
+      font-weight: 700;
+      margin-bottom: 45px;
+    }
+
+    .ta-contact-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 25px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+      transition: all .25s ease;
+      height: 100%;
+    }
+
+    .ta-contact-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    .ta-contact-icon {
+      font-size: 38px;
+      margin-bottom: 15px;
+    }
+
+    .ta-contact-title-card {
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .ta-contact-link {
+      color: #0d6efd;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .ta-contact-desc {
+      font-size: 13px;
+      color: #777;
+    }
+
+    /* ===== BANNER FIJAS ===== */
+
+    .ta-banner-fijas {
+      background: #000;
+      border-radius: 18px;
+      padding: 22px 30px;
+      color: #fff;
+      margin: 50px auto;
+    }
+
+    .ta-fijas-logo {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+    }
+
+    .ta-fijas-text strong {
+      font-size: 18px;
+    }
+
+    .ta-fijas-btn {
+      background: linear-gradient(45deg, #5f2eea, #7c4dff);
+      border: none;
+      border-radius: 12px;
+      padding: 10px 22px;
+      color: white;
+      font-weight: 600;
+      transition: .3s;
+    }
+
+    .ta-fijas-btn:hover {
+      opacity: .85;
+    }
+
+  /* ===== REDES SOCIALES ===== */
+
+.ta-redes-section {
+  padding: 60px 0;
+  background: #ffffff;
+}
+
+.ta-redes-title {
+  text-align: center;
+  font-weight: 700;
+  margin-bottom: 40px;
+}
+
+/* Card */
+.ta-red-social {
+  background: #fff;
+  border-radius: 16px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+  transition: all .25s ease;
+  cursor: pointer;
+}
+
+.ta-red-social:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.12);
+}
+
+/* Contenedor del icono */
+.ta-red-icon {
+  width: 34px;
+  height: 34px;
+ /* background: #111;  igual a la imagen */
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* SVG real */
+.ta-red-icon img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+/* Texto */
+.ta-red-text {
+  font-weight: 600;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+
+    /* ===== CHATBOT LAUNCHER (BOTÓN FLOTANTE) ===== */
+
+    #ta-chat-launcher-wrapper {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 9999;
+      display: none;
+    }
+
+    .ta-chatbot-launcher {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: #ff6700;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .ta-chatbot-launcher img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+    }
+
+    .ta-chat-launcher-close {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: none;
+      background: #111;
+      color: #fff;
+      font-size: 12px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    /* ===== CHAT WINDOW (SIMULACIÓN WIDGET) ===== */
+    .ta-chat-widget {
+      position: fixed;
+      right: 24px;
+      bottom: 96px;
+      width: 380px;
+      max-width: 90vw;
+      max-height: 560px;
+      border-radius: 24px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      background: #ffffff;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 9998;
+      font-size: 14px;
+    }
+
+    .ta-chat-widget.is-open {
+      display: flex;
+    }
+
+    .ta-chat-header {
+      background: #ff6700;
+      color: #fff;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ta-chat-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ta-chat-header-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ta-chat-header-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .ta-chat-header-title {
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .ta-chat-header-status {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+    }
+
+    .ta-chat-header-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #30b566;
+    }
+
+    .ta-chat-header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+    }
+
+    .ta-chat-header-arrow,
+    .ta-chat-header-close {
+      border: none;
+      background: transparent;
+      color: #fff;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .ta-chat-header-arrow {
+      font-size: 18px;
+    }
+
+    .ta-chat-header-close {
+      font-size: 20px;
+    }
+
+    .ta-chat-body {
+      background: #fff;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ta-chat-scroll {
+      padding: 14px 16px 10px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .ta-chat-message {
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1px solid #dadce0;
+      padding: 10px 14px;
+      margin: 10px auto;
+      font-size: 13px;
+      max-width: 320px;
+    }
+
+    .ta-chat-message-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .ta-chat-options-title {
+      font-weight: 600;
+      margin: 12px 0 8px;
+      font-size: 13px;
+    }
+
+    .ta-chat-option-btn {
+      display: block;
+      width: 100%;
+      border-radius: 999px;
+      border: 1px solid #e0e0e0;
+      padding: 8px 12px;
+      background: #ffffff;
+      margin-bottom: 6px;
+      text-align: center;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .ta-chat-option-btn:hover {
+      background: #f5f5f5;
+    }
+
+    .ta-chat-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #f1f2f4;
+      font-size: 11px;
+      color: #555;
+      margin: 4px 0 10px;
+    }
+
+    .ta-chat-footer {
+      border-top: 1px solid #e5e5e5;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+    }
+
+    .ta-chat-footer-attach {
+      font-size: 18px;
+      color: #999;
+      cursor: pointer;
+    }
+
+    .ta-chat-input-wrapper {
+      flex: 1;
+      background: #f5f5f7;
+      border-radius: 999px;
+      padding: 4px 10px;
+      display: flex;
+      align-items: center;
+    }
+
+    .ta-chat-input-wrapper input {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 13px;
+      width: 100%;
+    }
+
+    .ta-chat-send-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: #ff6700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+
+    /* ===== MODAL TIPO SISTEMA ===== */
+
+    .ta-system-modal {
+      border-radius: 14px;
+      padding: 10px;
+      border: none;
+    }
+
+    .ta-system-modal .modal-body {
+      padding: 22px 24px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .ta-system-modal h6 {
+      font-size: 15px;
+    }
+
+    .ta-system-modal p {
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .ta-btn-primary {
+      background: #1a73e8;
+      color: #fff;
+      border-radius: 20px;
+      padding: 6px 18px;
+      font-size: 14px;
+      border: none;
+    }
+
+    .ta-btn-primary:hover {
+      background: #1558c0;
+      color: #fff;
+    }
+
+    .ta-btn-outline {
+      border: 2px solid #1a73e8;
+      color: #1a73e8;
+      background: transparent;
+      border-radius: 20px;
+      padding: 6px 18px;
+      font-size: 14px;
+    }
+
+    .ta-btn-outline:hover {
+      background: rgba(26, 115, 232, 0.08);
+    }
+
+    .modal-backdrop.show {
+      opacity: 0.35;
+    }
+  </style>
+
+  <header class="hero">
+    <div class="container">
+
+      <!-- Fila superior -->
+      <div class="hero-top d-flex align-items-center">
+
+        <!-- Logo a la izquierda -->
+        <div class="hero-icon">
+          <img src="./assets/icons/TE APUESTO_Logotipo_RGB_ConContorno - copia.png" alt="Logo" />
+        </div>
+
+        <!-- Título centrado real -->
+        <h3 class="fw-bold hero-title">
+          Centro de Ayuda – Te Apuesto
+        </h3>
+
+        <!-- Espaciador derecho -->
+        <div class="hero-spacer"></div>
+      </div>
+
+      <!-- Texto arriba del buscador -->
+      <p class="mt-3 text-center">
+        Hola ¿Cómo podemos ayudarte?
+      </p>
+
+      <!-- Buscador -->
+      <div class="input-group mx-auto mt-3 search-box">
+        <input class="form-control" placeholder="Escribe tu pregunta o palabra clave…">
+        <button class="btn btn-dark">Buscar</button>
+      </div>
+
+    </div>
+  </header>
+    <div class="container">
+
+      <h3 class="faq-help-title mb-4">
+        Preguntas Frecuentes
+      </h3>
+
+      <div class="row">
+
+        <!-- Columna izquierda -->
+        <div class="col-md-6">
+
+          <a href="faq-registro.html" class="faq-help-card">
+            <span>¿Cómo registro mi cuenta?</span>
+            <span class="faq-help-icon">›</span>
+          </a>
+
+          <a href="faq-password.html" class="faq-help-card">
+            <span>¿Cómo cambio mi contraseña?</span>
+            <span class="faq-help-icon">›</span>
+          </a>
+
+          <a href="faq-recuperar-usuario.html" class="faq-help-card">
+            <span>¿Cómo recuperar mi usuario?</span>
+            <span class="faq-help-icon">›</span>
+          </a>
+
+        </div>
+
+        <!-- Columna derecha -->
+        <div class="col-md-6">
+
+          <a href="faq-verificacion.html" class="faq-help-card">
+            <span>¿Cómo verifico mi identidad?</span>
+            <span class="faq-help-icon">›</span>
+          </a>
+
+          <a href="faq-retiro.html" class="faq-help-card">
+            <span>¿Cómo retiro mis ganancias?</span>
+            <span class="faq-help-icon">›</span>
+          </a>
+
+          <a href="faq-soporte.html" class="faq-help-card">
+            <span>¿Cómo contacto con soporte?</span>
+            <span class="faq-help-icon">›</span>
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <section class="ta-categorias-wrapper">
+
+    <div class="container">
+
+      <div class="ta-categorias-panel">
+
+        <h4 class="ta-categorias-title">Categorías</h4>
+
+        <div class="row g-4 justify-content-center">
+
+          <!-- Card -->
+          <div class="col-12 col-sm-6 col-md-3">
+            <div class="ta-categoria-card" onclick="location.href='categorias.html?categoria=te-apuesto'">
+              <div class="ta-categoria-icon text-warning fw-bold"><img src="./assets/icons/TA_Favicon.png" alt=""></div>
+              <div class="ta-categoria-text">
+                Te Apuesto <span class="ta-categoria-arrow">›</span>
+              </div>
+              <div class="ta-categoria-subtext">
+                CashOut, BetBuilder, etc.
+              </div>
+            </div>
+          </div>
+
+          <!-- Card -->
+          <div class="col-12 col-sm-6 col-md-3">
+            <div class="ta-categoria-card" onclick="location.href='categorias.html?categoria=apuestas-deportivas'">
+              <div class="ta-categoria-icon"><img src="./assets/icons/aadd.png" alt=""></div>
+              <div class="ta-categoria-text">
+                Apuestas Deportivas <span class="ta-categoria-arrow">›</span>
+              </div>
+              <div class="ta-categoria-subtext">
+                Fútbol, Basquet, etc
+              </div>
+            </div>
+          </div>
+
+          <!-- Card -->
+          <div class="col-12 col-sm-6 col-md-3">
+            <div class="ta-categoria-card" onclick="location.href='categorias.html?categoria=casino'">
+              <div class="ta-categoria-icon"><img src="./assets/icons/casino.png" alt=""></div>
+              <div class="ta-categoria-text">
+                Casino y Casino en Vivo <span class="ta-categoria-arrow">›</span>
+              </div>
+              <div class="ta-categoria-subtext">
+                Rollover, Giros Gratis, etc
+              </div>
+            </div>
+          </div>
+
+          <!-- Card -->
+          <div class="col-12 col-sm-6 col-md-3">
+            <div class="ta-categoria-card" onclick="location.href='categorias.html?categoria=virtuales'">
+              <div class="ta-categoria-icon"><img src="./assets/icons/car-arrow.png" alt=""></div>
+              <div class="ta-categoria-text">
+                Virtuales <span class="ta-categoria-arrow">›</span>
+              </div>
+              <div class="ta-categoria-subtext">
+                Cómo jugar deportes virtuales
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <section class="ta-contact-section">
+    <div class="container">
+
+      <h4 class="ta-contact-title">Contáctanos y te atenderemos</h4>
+
+      <div class="row g-4">
+
+        <div class="col-md-3">
+          <div class="ta-contact-card text-center" data-url="https://blog.teapuesto.pe" data-label="Teléfono"
+            onclick="openConfirmModal(this)">
+
+            <img src="./assets/icons/teléfono.svg" alt="Teléfono" class="ta-contact-icon-svg">
+
+            <div class="ta-contact-title-card">Teléfono</div>
+            <p>Llama al <a class="ta-contact-link">01 513 5502</a></p>
+            <div class="ta-contact-desc">Lunes a Domingo 7 a.m. a 9 p.m.</div>
+
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="ta-contact-card text-center" data-url="https://wa.me/51956233422" data-label="WhatsApp"
+            onclick="openConfirmModal(this)">
+
+            <img src="./assets/icons/whatsapp.svg" alt="WhatsApp" class="ta-contact-icon-svg">
+            
+            <div class="ta-contact-title-card">WhatsApp</div>
+            <p>Escríbenos al <a class="ta-contact-link">956 233 422</a></p>
+            <div class="ta-contact-desc">Lunes a Domingo 7 a.m. a 9 p.m.</div>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="ta-contact-card text-center" data-label="Chat en vivo" onclick="openChatWidget()">
+
+            <img src="./assets/icons/chat en vivo.png" alt="Chat en vivo" class="ta-contact-icon-svg">
+
+            <div class="ta-contact-title-card">Chat en vivo</div>
+            <p>Habla con nuestro <a class="ta-contact-link">chatbot</a></p>
+            <div class="ta-contact-desc">Disponible las 24 horas</div>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="ta-contact-card text-center" data-url="https://blog.teapuesto.pe"
+            data-label="Formulario de solicitudes" onclick="openConfirmModal(this)">
+
+            <img src="./assets/icons/formulario.svg" alt="Formulario de solicitudes" class="ta-contact-icon-svg">
+
+            <div class="ta-contact-title-card">Formulario de solicitudes</div>
+            <p>Rellena nuestro <a class="ta-contact-link">formulario</a></p>
+            <div class="ta-contact-desc">Disponible las 24 horas</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+
+      <div class="ta-banner-fijas d-flex flex-column flex-md-row justify-content-between align-items-center">
+
+        <div class="d-flex align-items-center gap-3">
+          
+          <img src="./assets/icons/canal te apuesto.png" alt="Las fijas de Te Apuesto" class="ta-contact-icon-svg">
+
+          <div class="ta-fijas-text">
+            <strong>Las Fijas de Te Apuesto</strong> /
+            <span>Únete a nuestra comunidad de WhatsApp</span>
+          </div>
+        </div>
+
+        <button class="ta-fijas-btn mt-3 mt-md-0">
+          Ir al canal
+        </button>
+
+      </div>
+
+    </div>
+  </section>
+
+
+<section class="ta-redes-section">
+  <div class="container">
+    <h5 class="ta-redes-title">Redes Sociales</h5>
+
+    <div class="row justify-content-center g-4">
+
+      <div class="col-md-3 col-sm-6">
+        <a class="ta-red-social text-decoration-none" href="https://www.facebook.com/teapuestooficial?utm_source=chatgpt.com" target="_blank" rel="noopener">
+          <span class="ta-red-icon">
+            <img src="./assets/icons/facebook.svg" alt="Facebook">
+          </span>
+          <span class="ta-red-text">Facebook</span>
+        </a>
+      </div>
+
+      <div class="col-md-3 col-sm-6">
+        <a class="ta-red-social text-decoration-none" href="https://www.instagram.com/teapuestooficial/" target="_blank" rel="noopener">
+          <span class="ta-red-icon">
+            <img src="./assets/icons/instagram.svg" alt="Instagram">
+          </span>
+          <span class="ta-red-text">Instagram</span>
+        </a>
+      </div>
+
+      <div class="col-md-3 col-sm-6">
+        <a class="ta-red-social text-decoration-none" href="https://www.tiktok.com/@latinkaperu?lang=es" target="_blank" rel="noopener">
+          <span class="ta-red-icon">
+            <img src="./assets/icons/tiktok.svg" alt="TikTok">
+          </span>
+          <span class="ta-red-text">TikTok</span>
+        </a>
+      </div>
+
+      <div class="col-md-3 col-sm-6">
+        <a class="ta-red-social text-decoration-none" href="https://www.youtube.com/@TeApuestoOficial" target="_blank" rel="noopener">
+          <span class="ta-red-icon">
+            <img src="./assets/icons/youtube.svg" alt="YouTube">
+          </span>
+          <span class="ta-red-text">YouTube</span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  <section class="bg-light py-5">
+    <div class="container">
+      <h5 class="ta-puntos-ventas-title">Nuestros Puntos de Venta</h5>
+
+      <!-- Filtros -->
+      <div class="row g-3 mb-4">
+        <div class="col-md-4">
+          <select id="departamento" class="form-select">
+            <option value="">Departamento</option>
+            <option value="lima">Lima</option>
+            <option value="arequipa">Arequipa</option>
+          </select>
+        </div>
+
+        <div class="col-md-4">
+          <select id="provincia" class="form-select" disabled>
+            <option value="">Provincia</option>
+          </select>
+        </div>
+
+        <div class="col-md-4">
+          <select id="distrito" class="form-select" disabled>
+            <option value="">Distrito</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Dirección simulada (oculta al inicio) -->
+      <div id="direccion-card" class="card mb-4 shadow-sm d-none animate__animated animate__fadeIn">
+        <div class="card-body">
+          <h6 class="fw-semibold mb-1">📍 Punto de Venta Encontrado</h6>
+          <p class="mb-0">
+            Av. Los Próceres 123<br>
+            San Juan de Lurigancho – Lima<br>
+            Horario: 9:00 am – 9:00 pm
+          </p>
+        </div>
+      </div>
+
+      <!-- Mapa -->
+      <div class="ratio ratio-16x9 mb-3">
+        <iframe src="https://www.google.com/maps?q=San+Juan+de+Lurigancho,Lima&output=embed" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+
+      <p class="text-center">
+        ¿Quieres ser parte?
+        <a href="#" class="text-warning fw-semibold">
+          Conviértete en un Punto de Venta aquí
+        </a>
+      </p>
+    </div>
+  </section>
+
+
+</head>
+<script>
+  const data = {
+    lima: {
+      "Lima Metropolitana": ["San Juan de Lurigancho", "Ate", "Comas"],
+      "Callao": ["Bellavista", "La Perla"]
+    },
+    arequipa: {
+      "Arequipa": ["Cercado", "Yanahuara"]
+    }
+  };
+
+  const departamento = document.getElementById("departamento");
+  const provincia = document.getElementById("provincia");
+  const distrito = document.getElementById("distrito");
+  const direccionCard = document.getElementById("direccion-card");
+
+  departamento.addEventListener("change", () => {
+    provincia.innerHTML = `<option value="">Provincia</option>`;
+    distrito.innerHTML = `<option value="">Distrito</option>`;
+    provincia.disabled = true;
+    distrito.disabled = true;
+    direccionCard.classList.add("d-none");
+
+    if (!departamento.value) return;
+
+    Object.keys(data[departamento.value]).forEach(p => {
+      provincia.innerHTML += `<option value="${p}">${p}</option>`;
+    });
+
+    provincia.disabled = false;
+  });
+
+  provincia.addEventListener("change", () => {
+    distrito.innerHTML = `<option value="">Distrito</option>`;
+    distrito.disabled = true;
+    direccionCard.classList.add("d-none");
+
+    if (!provincia.value) return;
+
+    data[departamento.value][provincia.value].forEach(d => {
+      distrito.innerHTML += `<option value="${d}">${d}</option>`;
+    });
+
+    distrito.disabled = false;
+  });
+
+  distrito.addEventListener("change", () => {
+    if (distrito.value) {
+      direccionCard.classList.remove("d-none");
+    }
+  });
+</script>
+
+<script>
+  function openConfirmModal(card) {
+    const url = card.getAttribute("data-url");
+    const domainSpan = document.getElementById("externalDomain");
+    const confirmBtn = document.getElementById("confirmExternalLink");
+
+    domainSpan.textContent = url;
+    confirmBtn.href = url;
+
+    const modal = new bootstrap.Modal(
+      document.getElementById("externalLinkModal")
+    );
+    modal.show();
+  }
+</script>
+
+<script>
+  function openChatWidget() {
+    const widget = document.getElementById('ta-chat-widget');
+    const wrapper = document.getElementById('ta-chat-launcher-wrapper');
+
+    if (wrapper) {
+      wrapper.style.display = 'block';
+    }
+
+    if (widget) {
+      widget.classList.add('is-open');
+    }
+  }
+
+  function minimizeChatWidget() {
+    const widget = document.getElementById('ta-chat-widget');
+    if (widget) {
+      widget.classList.remove('is-open');
+    }
+  }
+
+  function toggleChatFromHeader() {
+    const widget = document.getElementById('ta-chat-widget');
+    const wrapper = document.getElementById('ta-chat-launcher-wrapper');
+
+    if (!widget) return;
+
+    if (widget.classList.contains('is-open')) {
+      widget.classList.remove('is-open');
+    } else {
+      widget.classList.add('is-open');
+      if (wrapper) {
+        wrapper.style.display = 'block';
+      }
+    }
+  }
+
+  function closeChatCompletely() {
+    const widget = document.getElementById('ta-chat-widget');
+    const wrapper = document.getElementById('ta-chat-launcher-wrapper');
+
+    if (widget) {
+      widget.classList.remove('is-open');
+    }
+
+    if (wrapper) {
+      wrapper.style.display = 'none';
+    }
+  }
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Botón flotante del chatbot -->
+<div id="ta-chat-launcher-wrapper">
+  <div class="ta-chatbot-launcher" onclick="openChatWidget()">
+    <img src="./assets/icons/logochat.png" alt="Chatbot Te Apuesto" />
+    <button class="ta-chat-launcher-close" type="button" onclick="closeChatCompletely(); event.stopPropagation();">×</button>
+  </div>
+</div>
+
+<!-- Widget de chat simulado -->
+<div id="ta-chat-widget" class="ta-chat-widget">
+  <div class="ta-chat-header" onclick="toggleChatFromHeader()">
+    <div class="ta-chat-header-left">
+      <div class="ta-chat-header-avatar">
+        <img src="./assets/icons/TA_Favicon.png" alt="Te Apuesto" />
+      </div>
+      <div>
+        <div class="ta-chat-header-title">Te Apuesto</div>
+        <div class="ta-chat-header-status">
+          <span class="ta-chat-header-status-dot"></span>
+          <span>en línea</span>
+        </div>
+      </div>
+    </div>
+    <div class="ta-chat-header-right">
+      <button class="ta-chat-header-arrow" type="button" onclick="toggleChatFromHeader(); event.stopPropagation();">
+        <i class="bi bi-chevron-down"></i>
+      </button>
+      <button class="ta-chat-header-close" type="button" onclick="closeChatCompletely(); event.stopPropagation();">×</button>
+    </div>
+  </div>
+
+  <div class="ta-chat-body">
+    <div class="ta-chat-scroll">
+      <div class="ta-chat-message">
+        <div class="ta-chat-message-title">¡Hola <strong>Gustavo</strong>! 👋</div>
+        <div>
+          Soy el <strong>asistente virtual</strong> 🤖 de <strong>Te Apuesto</strong>. 🔥<br>
+          Te <strong>ayudaré</strong> a solucionar tus <strong>dudas y consultas</strong>. 😄<br>
+          Elige una de las opciones:
+        </div>
+      </div>
+
+      <div class="ta-chat-options-title">Preguntas Frecuentes</div>
+      <button class="ta-chat-option-btn" type="button">Buscar una tienda cerca a mí</button>
+      <button class="ta-chat-option-btn" type="button">Realizar una recarga</button>
+      <button class="ta-chat-option-btn" type="button">Preguntas Frecuentes</button>
+
+      <div class="ta-chat-chip">Preguntas Frecuentes · 10:56 AM</div>
+
+      <div class="ta-chat-message">
+        <div>
+          <strong>¡Perfecto!</strong> Ahora <strong>selecciona</strong> con qué podemos ayudarte:
+        </div>
+      </div>
+
+      <button class="ta-chat-option-btn" type="button">Bonos y Promociones</button>
+      <button class="ta-chat-option-btn" type="button">Recargas y retiros</button>
+      <button class="ta-chat-option-btn" type="button">Registro / Inicio de sesión</button>
+    </div>
+
+    <div class="ta-chat-footer">
+      <span class="ta-chat-footer-attach"><i class="bi bi-paperclip"></i></span>
+      <div class="ta-chat-input-wrapper">
+        <input type="text" placeholder="Escribe algo" aria-label="Escribe algo" />
+      </div>
+      <button class="ta-chat-send-btn" type="button" aria-label="Enviar mensaje">
+        <i class="bi bi-send-fill"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="externalLinkModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content ta-system-modal">
+
+      <div class="modal-body">
+
+        <h6 class="fw-bold mb-3">
+          ¿Abrir Elegir una aplicación?
+        </h6>
+
+        <p class="mb-2 text-dark">
+          <span id="externalDomain">https://blog.teapuesto.pe</span>
+          quiere abrir esta aplicación.
+        </p>
+
+        <div class="form-check mb-4">
+          <input class="form-check-input" type="checkbox" id="rememberChoice">
+          <label class="form-check-label small text-muted" for="rememberChoice">
+            Permitir siempre que este dominio abra este tipo de enlaces
+          </label>
+        </div>
+
+        <div class="d-flex justify-content-end gap-3">
+          <button class="btn ta-btn-outline" data-bs-dismiss="modal">
+            Cancelar
+          </button>
+
+          <a id="confirmExternalLink" target="_blank" class="btn ta-btn-primary">
+            Abrir Elegir una aplicación
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<body>
